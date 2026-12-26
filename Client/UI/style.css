@@ -1,0 +1,122 @@
+/* Same colors as Sandbox */
+:root {
+	--accent: #e8b656;
+	--panel: rgba(0, 0, 0, 0.5);
+	--text: #ffffffe6;
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: "Outfit", sans-serif;
+	font-size: 14px;
+	color: var(--text);
+	overflow: hidden;
+	user-select: none;
+}
+
+#inventory {
+	position: absolute;
+	top: 30px;
+	left: 50%;
+	transform: translate(-50%, -8px);
+	display: flex;
+	align-items: flex-start;
+	gap: 5px;
+	opacity: 0;
+	transition: opacity 0.15s ease-out, transform 0.15s ease-out;
+}
+
+#inventory.visible {
+	opacity: 1;
+	transform: translate(-50%, 0);
+}
+
+/* Group (number key) */
+.group {
+	width: 40px;
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+}
+
+.group.open {
+	width: 170px;
+}
+
+.group.empty {
+	opacity: 0.5;
+}
+
+.key {
+	height: 40px;
+	line-height: 40px;
+	text-align: center;
+	font-family: "Righteous", sans-serif;
+	font-size: 18px;
+	background: var(--panel);
+	border-radius: 5px;
+}
+
+.item {
+	position: relative;
+	overflow: hidden;
+	background: var(--panel);
+	border-radius: 5px;
+}
+
+.item .key {
+	position: absolute;
+	top: 0;
+	left: 0;
+
+	/* Same width as .group */
+	width: 40px;
+	color: var(--accent);
+	background: none;
+	z-index: 1;
+	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.name {
+	height: 40px;
+	line-height: 40px;
+
+	/* Space for the number */
+	padding: 0 28px;
+	font-size: 13px;
+	text-align: center;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* Item image, same background as Spawn Menu */
+.thumbnail {
+	position: relative;
+	height: 154px;
+	margin: 8px 8px 0;
+	overflow: hidden;
+	background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 55%, rgba(0, 0, 0, 0.2) 100%), rgba(40, 43, 48, 0.92);
+	border-radius: 5px;
+}
+
+/* Border over the image */
+.thumbnail::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.thumbnail img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
